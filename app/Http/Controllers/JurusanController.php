@@ -63,13 +63,8 @@ class JurusanController extends Controller
     public function update(Request $request, Jurusan $jurusan)
     {
         $data = $request->validate([
-            'kode_jurusan' => [
+            'kode_jurusan' =>'required','string','max:20',Rule::unique('jurusan', 'kode_jurusan')->ignore($jurusan->id),
             'nama_jurusan' => 'required|string|max:255',
-                'required',
-                'string',
-                'max:20',
-                Rule::unique('jurusan', 'kode_jurusan')->ignore($jurusan->id),
-            ],
             'keterangan' => 'nullable|string',
             'status'     => 'required|string|max:20',
         ]);
