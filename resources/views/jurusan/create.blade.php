@@ -20,19 +20,6 @@
             @csrf
 
             <div class="form-group">
-                <label for="nama_jurusan">Nama Jurusan</label>
-                <input
-                    type="text"
-                    name="nama_jurusan"
-                    id="nama_jurusan"
-                    class="form-control"
-                    placeholder="Masukkan nama jurusan"
-                    value="{{ old('nama_jurusan') }}"
-                    required
-                >
-            </div>
-
-            <div class="form-group">
                 <label for="kode_jurusan">Kode Jurusan</label>
                 <input
                     type="text"
@@ -41,6 +28,20 @@
                     class="form-control"
                     placeholder="Masukkan kode jurusan"
                     value="{{ old('kode_jurusan') }}"
+                    required
+                >
+            </div>
+            
+
+            <div class="form-group">
+                <label for="nama_jurusan">Nama Jurusan</label>
+                <input
+                    type="text"
+                    name="nama_jurusan"
+                    id="nama_jurusan"
+                    class="form-control"
+                    placeholder="Masukkan nama jurusan"
+                    value="{{ old('nama_jurusan') }}"
                     required
                 >
             </div>

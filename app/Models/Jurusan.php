@@ -9,8 +9,8 @@ class jurusan extends Model
     use HasFactory;
     protected $table = 'jurusan';
     protected $fillable = [
-    'nama_jurusan',
     'kode_jurusan',
+    'nama_jurusan',
     'keterangan',
     'status',
 ];

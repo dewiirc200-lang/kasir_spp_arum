@@ -18,13 +18,13 @@
 
         <table class="table table-bordered">
             <tr>
-                <th width="200">Nama Jurusan</th>
-                <td>{{ $jurusan->nama_jurusan }}</td>
+                <th width="200">Kode Jurusan</th>
+                <td>{{ $jurusan->kode_jurusan }}</td>
             </tr>
 
             <tr>
-                <th>Kode Jurusan</th>
-                <td>{{ $jurusan->kode_jurusan }}</td>
+                <th>Nama Jurusan</th>
+                <td>{{ $jurusan->nama_jurusan }}</td>
             </tr>
 
             <tr>

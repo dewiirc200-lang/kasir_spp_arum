@@ -15,8 +15,8 @@ class JurusanController extends Controller
     {
         $jurusans = Jurusan::query()
             ->when($request->search, function ($query, $search) {
-                $query->where('nama_jurusan', 'like', "%{$search}%")
-                      ->orWhere('kode_jurusan', 'like', "%{$search}%");
+                $query->orwhere('kode_jurusan', 'like', "%{$search}%")
+                      ->Where('nama_jurusan', 'like', "%{$search}%");
             })
             ->paginate(10);
 
@@ -37,8 +37,8 @@ class JurusanController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
-            'nama_jurusan' => 'required|string|max:255',
             'kode_jurusan' => 'required|string|max:20|unique:jurusan,kode_jurusan',
+            'nama_jurusan' => 'required|string|max:225',
             'keterangan'   => 'nullable|string',
             'status'       => 'required|string|max:20',
         ]);
@@ -63,8 +63,8 @@ class JurusanController extends Controller
     public function update(Request $request, Jurusan $jurusan)
     {
         $data = $request->validate([
-            'nama_jurusan' => 'required|string|max:255',
             'kode_jurusan' => [
+            'nama_jurusan' => 'required|string|max:255',
                 'required',
                 'string',
                 'max:20',
