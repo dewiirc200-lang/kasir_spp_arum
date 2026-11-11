@@ -14,12 +14,12 @@
                 @method('PUT')
 
                 <div class="form-group">
-                    <label for="nama_jurusan">Nama Jurusan</label>
+                    <label for="nama_jurusan">Kode Jurusan</label>
                     <input type="text" name="nama_jurusan" class="form-control" id="nama_jurusan" value="{{ $jurusan->nama_jurusan }}" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="kode_jurusan">Kode Jurusan</label>
+                    <label for="kode_jurusan">Nama Jurusan</label>
                     <input type="text" name="kode_jurusan" class="form-control" id="nis" value="{{ $jurusan->kode_jurusan }}" required>
                 </div>
 
