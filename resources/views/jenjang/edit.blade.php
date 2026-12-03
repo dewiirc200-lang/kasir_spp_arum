@@ -8,74 +8,30 @@
 @stop
 
 @section('content')
+    <div class="card">
+        <div class="card-body">
+            <form action="{{ route('jenjang.update', $jenjang->id) }}" method="POST">
+                @csrf
+                @method('PUT')
 
-<div class="card">
-    <div class="card-header">
-        <h3 class="card-title">Form Edit Jenjang</h3>
+                <div class="form-group">
+                    <label for="nama_jenjang">Nama Jenjang</label>
+                    <input type="text" name="nama_jenjang" class="form-control" id="nama_jenjang" value="{{ $jenjang->nama_jenjang }}" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="keterangan">Keterangan</label>
+                    <input type="text" name="keterangan" class="form-control" id="keterangan" value="{{ $jenjang->keterangan }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="status">Status</label>
+                    <input type="text" name="status" class="form-control" id="status" value="{{ $jenjang->status }}">
+                </div>
+
+                <button type="submit" class="btn btn-primary">Update</button>
+                <a href="{{ route('jenjang.index') }}" class="btn btn-secondary">Batal</a>
+            </form>
+        </div>
     </div>
-
-    <div class="card-body">
-
-        <form action="{{ route('jenjang.update', $jenjang->id) }}" method="POST">
-            @csrf
-            @method('PUT')
-
-            <div class="form-group">
-                <label for="nama_jenjang">Nama Jenjang</label>
-
-                <select
-                    name="nama_jenjang"
-                    id="nama_jenjang"
-                    class="form-control"
-                    required
-                >
-                    <option value="">-- Pilih Jenjang --</option>
-
-                    <option value="X" {{ old('nama_jenjang', $jenjang->nama_jenjang) == 'X' ? 'selected' : '' }}>
-                        X
-                    </option>
-
-                    <option value="XI" {{ old('nama_jenjang', $jenjang->nama_jenjang) == 'XI' ? 'selected' : '' }}>
-                        XI
-                    </option>
-
-                    <option value="XII" {{ old('nama_jenjang', $jenjang->nama_jenjang) == 'XII' ? 'selected' : '' }}>
-                        XII
-                    </option>
-                </select>
-
-                @error('nama_jenjang')
-                    <small class="text-danger">{{ $message }}</small>
-                @enderror
-            </div>
-
-            <div class="form-group">
-                <label for="keterangan">Keterangan</label>
-
-                <textarea
-                    name="keterangan"
-                    id="keterangan"
-                    class="form-control"
-                    rows="3"
-                    placeholder="Masukkan keterangan jenjang"
-                >{{ old('keterangan', $jenjang->keterangan) }}</textarea>
-
-                @error('keterangan')
-                    <small class="text-danger">{{ $message }}</small>
-                @enderror
-            </div>
-
-            <button type="submit" class="btn btn-primary">
-                <i class="fas fa-save"></i> Update
-            </button>
-
-            <a href="{{ route('jenjang.index') }}" class="btn btn-secondary">
-                <i class="fas fa-arrow-left"></i> Kembali
-            </a>
-
-        </form>
-
-    </div>
-</div>
-
 @stop

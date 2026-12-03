@@ -37,8 +37,8 @@ class JurusanController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
-            'kode_jurusan' => 'required|string|max:20|unique:jurusan,kode_jurusan',
-            'nama_jurusan' => 'required|string|max:225',
+            'kode_jurusan' => 'required|string|max:20|unique:jurusans,kode_jurusan',
+            'nama_jurusan' => 'required|string|max:255',
             'keterangan'   => 'nullable|string',
             'status'       => 'required|string|max:20',
         ]);
@@ -63,7 +63,7 @@ class JurusanController extends Controller
     public function update(Request $request, Jurusan $jurusan)
     {
         $data = $request->validate([
-            'kode_jurusan' =>'required','string','max:20',Rule::unique('jurusan', 'kode_jurusan')->ignore($jurusan->id),
+            'kode_jurusan' =>'required','string','max:20',Rule::unique('jurusans', 'kode_jurusan')->ignore($jurusan->id),
             'nama_jurusan' => 'required|string|max:255',
             'keterangan' => 'nullable|string',
             'status'     => 'required|string|max:20',

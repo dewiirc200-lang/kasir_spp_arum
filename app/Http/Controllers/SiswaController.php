@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Siswa;
+use App\Models\Kelas;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -13,8 +14,8 @@ class SiswaController extends Controller
         // Filter search
         $siswas = Siswa::query()
             ->when($request->search, function ($query, $search) {
-                $query->where('nama_siswa', 'like', "%{$search}%")
-                      ->orWhere('nis', 'like', "%{$search}%");
+                $query->where('nis', 'like', "%{$search}%")
+                      ->orWhere('nama_siswa', 'like', "%{$search}%");
             })
             ->paginate(10);
 
@@ -23,15 +24,18 @@ class SiswaController extends Controller
 
     public function create()
     {
-        return view('siswa.create');
+        $kelas = Kelas::all();
+        return view('siswa.create',compact('kelas'));
     }
 
     public function store(Request $request)
     {
         // Validasi sekaligus simpan hasilnya ke variabel $data
         $data = $request->validate([
-            'nama_siswa' => 'required|string|max:255',
             'nis'        => 'required|string|unique:siswas|max:20',
+            'nama_siswa' => 'required|string|max:255',
+            'jenis_kelamin' => 'required|string|max:255',
+            'alamat'    => 'nullable|string',
             'jurusan'    => 'required|string|max:100',
             'kelas'      => 'required|string|max:50',
             'email'      => 'nullable|email|unique:siswas',
@@ -46,15 +50,17 @@ class SiswaController extends Controller
 
     public function edit(Siswa $siswa)
     {
-        return view('siswa.edit', compact('siswa'));
+        $kelas = Kelas::all();
+        return view('siswa.edit',compact('siswa','kelas'));
     }
 
     public function update(Request $request, Siswa $siswa)
     {
         // Validasi data
         $data = $request->validate([
-            'nama_siswa' => 'required|string|max:255',
             'nis'        => 'required|string|max:20|unique:siswas,nis,' . $siswa->id,
+            'nama_siswa' => 'required|string|max:255',
+            'jenis_kelamin' => 'required|string|max:255',
             'jurusan'    => 'required|string|max:100',
             'kelas'      => 'required|string|max:50',
             'email'      => 'nullable|email|unique:siswas,email,' . $siswa->id,

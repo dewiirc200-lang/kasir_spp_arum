@@ -2,93 +2,93 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Kelas;
-use App\Models\Jenjang;
-use App\Models\Jurusan;
+use App\Models\Guru;
 use Illuminate\Http\Request;
-
+use App\Models\Kelas;
 class KelasController extends Controller
 {
-    // Menampilkan data kelas dan fitur pencarian
-    public function index(Request $request)
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
     {
-        $kelass = Kelas::query()
-            ->with(['jenjang', 'jurusan'])
-            ->when($request->search, function ($query, $search) {
-                $query->where(function ($q) use ($search) {
-                    $q->where('nama_kelas', 'like', "%{$search}%")
-                      ->orWhere('status', 'like', "%{$search}%");
-                });
-            })
-            ->paginate(10);
+        $kelas = Kelas::with('guru')->get();
 
-        return view('kelas.index', compact('kelass'));
+        return view('kelas.index', compact('kelas'));
     }
 
-    // Menampilkan halaman tambah kelas
+    /**
+     * Show the form for creating a new resource.
+     */
     public function create()
     {
-        $jenjangs = Jenjang::all();
-        $jurusans = Jurusan::all();
+        $guru = Guru::all();
 
-        return view('kelas.create', compact('jenjangs', 'jurusans'));
+        return view('kelas.create', compact('guru'));
     }
 
-    // Menyimpan data kelas
+    /**
+     * Store a newly created resource in storage.
+     */
     public function store(Request $request)
     {
-        $data = $request->validate([
-            'nama_kelas' => 'required|string|max:255',
-            'jenjang_id' => 'required|exists:jenjangs,id',
-            'jurusan_id' => 'required|exists:jurusans,id',
-            'status'     => 'required|in:aktif,nonaktif',
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'guru_id' => 'required|exists:gurus,id', // Pastikan guru yang dipilih ada di database
         ]);
 
-        Kelas::create($data);
+        Kelas::create($request->all());
 
-        return redirect()->route('kelas.index')
-            ->with('success', 'Data kelas berhasil ditambahkan.');
+        return redirect()->route('kelas.index')->with('success', 'Data Kelas berhasil ditambahkan');
     }
 
-    // Menampilkan halaman edit kelas
-    public function edit(Kelas $kelas)
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
     {
-        $jenjangs = Jenjang::all();
-        $jurusans = Jurusan::all();
-
-        return view('kelas.edit', compact('kelas', 'jenjangs', 'jurusans'));
+        //
     }
 
-    // Memperbarui data kelas
-    public function update(Request $request, Kelas $kelas)
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit($id)
     {
-        $data = $request->validate([
-            'nama_kelas' => 'required|string|max:255',
-            'jenjang_id' => 'required|exists:jenjangs,id',
-            'jurusan_id' => 'required|exists:jurusans,id',
-            'status'     => 'required|in:aktif,nonaktif',
+        $kelas = Kelas::findOrFail($id);
+
+        $guru = Guru::all();
+
+        return view('kelas.edit', compact('kelas', 'guru'));
+    }
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, $id)
+    {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'guru_id' => 'required|exists:gurus,id',
         ]);
 
-        $kelas->update($data);
+        $kelas = Kelas::findOrFail($id);
 
-        return redirect()->route('kelas.index')
-            ->with('success', 'Data kelas berhasil diperbarui.');
+        $kelas->update([
+            'name' => $request->name,
+            'guru_id' => $request->guru_id,
+        ]);
+        return redirect()->route('kelas.index')->with('success', 'Data Kelas berhasil diperbarui!');
     }
 
-    // Menampilkan detail kelas
-    public function show(Kelas $kelas)
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy($id)
     {
-        $kelas->load(['jenjang', 'jurusan']);
+        $kelas = Kelas::findOrFail($id);
 
-        return view('kelas.show', compact('kelas'));
-    }
-
-    // Menghapus data kelas
-    public function destroy(Kelas $kelas)
-    {
         $kelas->delete();
 
-        return redirect()->route('kelas.index')
-            ->with('success', 'Data kelas berhasil dihapus.');
+        return redirect()->route('kelas.index')->with('success', 'Kelas berhasil dihapus!');
     }
 }

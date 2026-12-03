@@ -13,8 +13,9 @@ return new class extends Migration
     {
         Schema::create('jenjangs', function (Blueprint $table) {
             $table->id();
-            $table->string('nama_jenjang', 5);
-            $table->string('keterangan',)->nullable();
+            $table->string('nama_jenjang', 100);
+            $table->string('keterangan', 255)->nullable();
+            $table->enum('status', ['aktif', 'nonaktif'])->default('aktif');
             $table->timestamps();
         });
     }

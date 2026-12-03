@@ -18,22 +18,31 @@
 
         <table class="table table-bordered">
             <tr>
-                <th width="200">Nama Jenjang</th>
+                <th style="width: 200px">ID</th>
+                <td>{{ $jenjang->id }}</td>
+            </tr>
+            <tr>
+                <th>Nama Jenjang</th>
                 <td>{{ $jenjang->nama_jenjang }}</td>
             </tr>
 
             <tr>
                 <th>Keterangan</th>
-                <td>{{ $jenjang->keterangan ?? '-' }}</td>
+                <td>{{ $jenjang->keterangan }}</td>
+            </tr>
+
+            <tr>
+                <th>Status</th>
+                <td>{{ $jenjang->status }}</td>
             </tr>
         </table>
 
         <a href="{{ route('jenjang.index') }}" class="btn btn-secondary">
-            <i class="fas fa-arrow-left"></i> Kembali
+            Kembali
         </a>
 
         <a href="{{ route('jenjang.edit', $jenjang->id) }}" class="btn btn-warning">
-            <i class="fas fa-edit"></i> Edit
+            Edit
         </a>
 
     </div>

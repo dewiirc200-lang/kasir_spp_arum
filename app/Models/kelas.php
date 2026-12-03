@@ -2,30 +2,20 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-
 
 class Kelas extends Model
 {
+    use HasFactory;
     protected $table = 'kelas';
-
-    protected $fillable = [
-        'nama_kelas',
-        'jenjang_id',
-        'jurusan_id',
-        'status',
-    ];
-
-    // Relasi ke tabel jenjang
-    public function jenjang(): BelongsTo
+    protected $fillable = ['name','guru_id'];
+    public function guru()
     {
-        return $this->belongsTo(Jenjang::class);
+        return $this->belongsTo(Guru::class,'guru_id');
     }
-
-    // Relasi ke tabel jurusan
-    public function jurusan(): BelongsTo
+    public function siswa()
     {
-        return $this->belongsTo(Jurusan::class);
+        return $this->hasMany(Siswa::class);
     }
 }

@@ -6,6 +6,7 @@ use App\Http\Controllers\JurusanController;
 use App\Http\Controllers\JenjangController;
 use App\Http\Controllers\KelasController;
 use App\Http\Controllers\SiswaController;
+use App\Http\Controllers\MataPelajaranController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -21,8 +22,9 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
     Route::resource('jurusan',JurusanController::class);
     Route::resource('jenjang', JenjangController::class);
-    Route::resource('kelas', KelasController::class);
+    Route::resource('kelas', KelasController::class)->parameters(['kelas' => 'kelas']);
     Route::resource('siswa',SiswaController::class);
+    Route::resource('mata_pelajaran',MataPelajaranController::class);
 
 
 });

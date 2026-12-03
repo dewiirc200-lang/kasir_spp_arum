@@ -815,10 +815,18 @@ return [
             'label_color' => 'success',
         ],
 
-         [
+        [
             'text' => 'siswa',
             'url' => 'siswa',
             'icon' => 'bi bi-person-badge-fill',
+            'label' => 4,
+            'label_color' => 'success',
+        ],
+
+        [
+            'text' => 'mata_pelajaran',
+            'url' => 'mata_pelajaran',
+            'icon' => 'bi bi-book',
             'label' => 4,
             'label_color' => 'success',
         ],

@@ -29,8 +29,15 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="kelas">Kelas</label>
-                    <input type="text" name="kelas" class="form-control" id="kelas" value="{{ $siswa->kelas }}">
+                    <label>Kelas</label>
+                        <select name="kelas_id" class="form-control" required>
+                            <option value="">-- Pilih Kelas --</option>
+                                @foreach($kelas as $kelas)
+                        <option value="{{ $kelas->id }}" {{ $siswa->kelas_id == $kelas->id ? 'selected' : '' }}>
+                                {{ $kelas->name }}
+                        </option>
+                                @endforeach
+                        </select>
                 </div>
 
                 <div class="form-group">

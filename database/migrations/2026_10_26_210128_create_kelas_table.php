@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -13,12 +12,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('kelas', function (Blueprint $table) {
-            $table->id();
-            $table->string('nama_kelas', 50);
-            $table->foreignId('jenjang_id')->constrained('jenjangs');
-            $table->foreignId('jurusan_id')->constrained('jurusans');
-            $table->enum('status', ['aktif', 'nonaktif'])->default('aktif');
-            $table->timestamps();
+        $table->id();
+        $table->string('name');
+        $table->foreignId('guru_id')->constrained('gurus')->onDelete('cascade'); 
+        $table->timestamps();
         });
     }
 

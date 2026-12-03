@@ -43,13 +43,13 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="kelas">Kelas</label>
-                    <input type="text" name="kelas" class="form-control @error('kelas') is-invalid @enderror" id="kelas" required placeholder="Contoh: 12-RPL-A" value="{{ old('kelas') }}">
-                    @error('kelas')
-                        <span class="invalid-feedback" role="alert">
-                            <strong>{{ $message }}</strong>
-                        </span>
-                    @enderror
+                    <label>Kelas</label>
+                        <select name="kelas_id" class="form-control" required>
+                            <option value="">-- Pilih Kelas --</option>
+                                @foreach($kelas as $kelas)
+                            <option option value="{{ $kelas->id }}">{{ $kelas->name }}</option>
+                                @endforeach
+                        </select>
                 </div>
 
                 <div class="form-group">

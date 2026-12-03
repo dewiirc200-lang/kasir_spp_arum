@@ -18,58 +18,58 @@
 
         <form action="{{ route('jenjang.store') }}" method="POST">
             @csrf
+            
 
             <div class="form-group">
                 <label for="nama_jenjang">Nama Jenjang</label>
-
-                <select
+                <input
+                    type="text"
                     name="nama_jenjang"
                     id="nama_jenjang"
                     class="form-control"
+                    placeholder="Masukkan nama jenjang"
+                    value="{{ old('nama_jenjang') }}"
                     required
                 >
-                    <option value="">-- Pilih Jenjang --</option>
-
-                    <option value="X" {{ old('nama_jenjang') == 'X' ? 'selected' : '' }}>
-                        X
-                    </option>
-
-                    <option value="XI" {{ old('nama_jenjang') == 'XI' ? 'selected' : '' }}>
-                        XI
-                    </option>
-
-                    <option value="XII" {{ old('nama_jenjang') == 'XII' ? 'selected' : '' }}>
-                        XII
-                    </option>
-                </select>
-
-                @error('nama_jenjang')
-                    <small class="text-danger">{{ $message }}</small>
-                @enderror
             </div>
 
             <div class="form-group">
                 <label for="keterangan">Keterangan</label>
-
                 <textarea
                     name="keterangan"
                     id="keterangan"
                     class="form-control"
                     rows="3"
-                    placeholder="Masukkan keterangan jenjang"
+                    placeholder="Masukkan keterangan"
                 >{{ old('keterangan') }}</textarea>
+            </div>
 
-                @error('keterangan')
-                    <small class="text-danger">{{ $message }}</small>
-                @enderror
+            <div class="form-group">
+                <label for="status">Status</label>
+                <select
+                    name="status"
+                    id="status"
+                    class="form-control"
+                    required
+                >
+                    <option value="">-- Pilih Status --</option>
+
+                    <option value="Aktif" {{ old('status') == 'Aktif' ? 'selected' : '' }}>
+                        Aktif
+                    </option>
+
+                    <option value="Tidak Aktif" {{ old('status') == 'Tidak Aktif' ? 'selected' : '' }}>
+                        Tidak Aktif
+                    </option>
+                </select>
             </div>
 
             <button type="submit" class="btn btn-primary">
-                <i class="fas fa-save"></i> Simpan
+                Simpan
             </button>
 
             <a href="{{ route('jenjang.index') }}" class="btn btn-secondary">
-                <i class="fas fa-arrow-left"></i> Kembali
+                Kembali
             </a>
 
         </form>
